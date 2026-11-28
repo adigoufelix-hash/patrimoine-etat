@@ -3,12 +3,12 @@ set -e
 cd /var/www/html
 
 # Sur Render il n'y a pas de fichier .env : les variables d'environnement suffisent.
-# On en cree un vide pour que artisan key:generate puisse y ecrire la cle si besoin.
 [ -f .env ] || touch .env
 
-# Cle d'application : generee au premier demarrage si absente des variables d'environnement
-if [ -z "$APP_KEY" ]; then
-  php artisan key:generate --force
+# Cle d'application : si absente des variables d'environnement ET du .env,
+# on en genere une directement dans le .env (key:generate exige une ligne APP_KEY= preexistante)
+if [ -z "$APP_KEY" ] && ! grep -q '^APP_KEY=.' .env 2>/dev/null; then
+  echo "APP_KEY=base64:$(head -c 32 /dev/urandom | base64 | tr -d '\n')" >> .env
 fi
 
 # Base de donnees : on cree la base du service si elle n'existe pas encore
