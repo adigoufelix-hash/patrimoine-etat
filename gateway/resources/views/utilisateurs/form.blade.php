@@ -14,6 +14,7 @@
         $roles = ['admin' => 'Administrateur', 'gestionnaire' => 'Gestionnaire du patrimoine', 'responsable' => 'Responsable de service'];
         $v = fn ($champ, $defaut = '') => old($champ, $utilisateur[$champ] ?? $defaut);
         $actif = old('actif', $utilisateur['actif'] ?? true);
+        $estSoi = $utilisateur && $utilisateur['id'] == session('user.id');
     @endphp
 
     <form method="POST" action="{{ $utilisateur ? '/utilisateurs/' . $utilisateur['id'] : '/utilisateurs' }}" class="carte formulaire">
@@ -35,14 +36,20 @@
             </div>
         @endif
 
-        <div class="champ">
-            <label for="role">Rôle</label>
-            <select id="role" name="role" required>
-                @foreach ($roles as $cle => $lib)
-                    <option value="{{ $cle }}" @selected($v('role', 'responsable') === $cle)>{{ $lib }}</option>
-                @endforeach
-            </select>
-        </div>
+        @if ($estSoi)
+            <input type="hidden" name="role" value="{{ $utilisateur['role'] }}">
+            <input type="hidden" name="actif" value="1">
+            <p class="note">Vous ne pouvez pas modifier votre propre rôle ni désactiver votre propre compte.</p>
+        @else
+            <div class="champ">
+                <label for="role">Rôle</label>
+                <select id="role" name="role" required>
+                    @foreach ($roles as $cle => $lib)
+                        <option value="{{ $cle }}" @selected($v('role', 'responsable') === $cle)>{{ $lib }}</option>
+                    @endforeach
+                </select>
+            </div>
+        @endif
         <div class="champ">
             <label for="service_id">Service</label>
             <select id="service_id" name="service_id">
@@ -52,6 +59,7 @@
                 @endforeach
             </select>
         </div>
+        @unless ($estSoi)
         <div class="champ">
             <label class="case">
                 <input type="hidden" name="actif" value="0">
@@ -59,6 +67,7 @@
                 Compte actif (un compte inactif ne peut plus se connecter)
             </label>
         </div>
+        @endunless
 
         <div class="boutons">
             <a class="bouton bouton-clair" href="/utilisateurs">Annuler</a>
