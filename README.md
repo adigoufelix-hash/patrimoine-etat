@@ -4,6 +4,16 @@
 
 **Gestion du patrimoine de l'État.** Plateforme web de recensement, d'affectation et de suivi des biens publics, construite en **architecture micro-services** (Laravel 12, PostgreSQL 16, Docker), aux couleurs du drapeau du Togo.
 
+## Démonstration en ligne
+
+| | |
+|---|---|
+| Application | https://patrimoine-gateway.onrender.com |
+| Hébergement | [Render](https://render.com), offre gratuite : 7 services web + 1 base PostgreSQL |
+| Comptes | voir « Comptes de démonstration » ci-dessous |
+
+> Le site est hébergé gratuitement : après ~15 min sans trafic, le premier chargement peut prendre jusqu'à une minute (réveil à froid des services). Les suivants sont rapides.
+
 ## Architecture
 
 | Service | Rôle | Port | Base |
